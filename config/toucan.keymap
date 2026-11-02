@@ -53,6 +53,35 @@
             hold-trigger-key-positions = <42>;
             display-name = "Dictation Hold 200";
         };
+
+        /*
+         * Positional Shift for F and J: pressing a key on the opposite half
+         * (or any thumb) while F/J is held gives Shift without waiting out a
+         * timer; same-half keys and normal rolls stay taps.
+         */
+        shift_l: positional_shift_left {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 36 37 38 39 40 41>;
+            hold-trigger-on-release;
+            display-name = "Positional Shift L";
+        };
+
+        shift_r: positional_shift_right {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41>;
+            hold-trigger-on-release;
+            display-name = "Positional Shift R";
+        };
     };
 
     keymap {
@@ -63,7 +92,7 @@
                 // Row 1
                 &bt BT_CLR    &kp Q    &vial_td_layer 4 W    &kp E    &kp R    &kp T    &kp Y    &kp U    &kp I    &kp O    &kp P    &bt BT_NXT
                 // Row 2
-                &kp BSPC    &vial_td_mod LGUI A    &vial_td_mod LALT S    &vial_td_mod RCTRL D    &vial_td_mod LSHIFT F    &kp G    &kp H    &vial_td_mod RSHIFT J    &vial_td_mod RCTRL K    &vial_td_mod LALT L    &vial_td_mod RGUI SEMI    &kp SQT
+                &kp BSPC    &vial_td_mod LGUI A    &vial_td_mod LALT S    &vial_td_mod RCTRL D    &shift_l LSHIFT F    &kp G    &kp H    &shift_r RSHIFT J    &vial_td_mod RCTRL K    &vial_td_mod LALT L    &vial_td_mod RGUI SEMI    &kp SQT
                 // Row 3
                 &kp CAPSLOCK    &kp Z    &kp X    &kp C    &vial_td_layer 4 V    &kp B    &dictation LA(SPACE) N    &kp M    &kp COMMA    &kp DOT    &kp FSLH    &kp CAPSLOCK
                 // Thumbs
@@ -77,7 +106,7 @@
                 // Row 1
                 &none    &none    &kp LS(COMMA)    &kp LS(DOT)    &kp GRAVE    &kp KP_DOT    &kp LS(N7)    &kp LS(MINUS)    &kp LBKT    &kp RBKT    &none    &none
                 // Row 2
-                &none    &kp LS(N1)    &mt LALT KP_MINUS    &mt LCTRL KP_PLUS    &mt LSHIFT KP_EQUAL    &kp LS(N3)    &kp LS(BSLH)    &kp LS(SEMI)    &kp LS(N9)    &kp LS(N0)    &kp LS(N5)    &none
+                &none    &kp LS(N1)    &mt LALT KP_MINUS    &mt LCTRL PLUS    &mt LSHIFT KP_EQUAL    &kp LS(N3)    &kp LS(BSLH)    &kp LS(SEMI)    &kp LS(N9)    &kp LS(N0)    &kp LS(N5)    &none
                 // Row 3
                 &none    &none    &kp KP_SLASH    &kp KP_ASTERISK    &kp LS(N6)    &kp BSLH    &kp LS(GRAVE)    &kp LS(N4)    &kp LS(LBKT)    &kp LS(RBKT)    &kp LS(N2)    &none
                 // Thumbs
