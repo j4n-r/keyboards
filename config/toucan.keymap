@@ -43,7 +43,7 @@
             display-name = "Vial TD Layer 120";
         };
 
-        /* Tap N normally; an uninterrupted 200 ms hold holds Alt+Space. */
+        /* Tap N normally; an uninterrupted 200 ms hold holds Ctrl+Shift+Space. */
         dictation: dictation_hold_200 {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -94,7 +94,7 @@
                 // Row 2
                 &kp BSPC    &vial_td_mod LGUI A    &vial_td_mod LALT S    &vial_td_mod RCTRL D    &shift_l LSHIFT F    &kp G    &kp H    &shift_r RSHIFT J    &vial_td_mod RCTRL K    &vial_td_mod LALT L    &vial_td_mod RGUI SEMI    &kp SQT
                 // Row 3
-                &kp CAPSLOCK    &kp Z    &kp X    &kp C    &vial_td_layer 4 V    &kp B    &dictation LA(SPACE) N    &kp M    &kp COMMA    &kp DOT    &kp FSLH    &kp CAPSLOCK
+                &kp CAPSLOCK    &kp Z    &kp X    &kp C    &vial_td_layer 4 V    &kp B    &dictation LC(LS(SPACE)) N    &kp M    &kp COMMA    &kp DOT    &kp FSLH    &kp CAPSLOCK
                 // Thumbs
                 &kp TAB    &mo 1    &kp SPACE    &kp ENTER    &mo 2    &kp ESC
             >;
