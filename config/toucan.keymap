@@ -54,6 +54,16 @@
             display-name = "Dictation Hold 200";
         };
 
+        /* Require a 1000 ms hold for BT_CLR / BT_NXT; accidental taps do nothing. */
+        bt_hold: bt_hold_1000 {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1000>;
+            bindings = <&bt>, <&none>;
+            display-name = "BT Hold 1000";
+        };
+
         /*
          * Positional Shift for F and J: pressing a key on the opposite half
          * (or any thumb) while F/J is held gives Shift without waiting out a
@@ -90,7 +100,7 @@
             display-name = "BASE";
             bindings = <
                 // Row 1
-                &bt BT_CLR    &kp Q    &vial_td_layer 4 W    &vial_td_mod LC(B) E    &kp R    &kp T    &kp Y    &kp U    &kp I    &kp O    &kp P    &bt BT_NXT
+                &bt_hold BT_CLR_CMD 0    &kp Q    &vial_td_layer 4 W    &vial_td_mod LC(B) E    &kp R    &kp T    &kp Y    &kp U    &kp I    &kp O    &kp P    &bt_hold BT_NXT_CMD 0
                 // Row 2
                 &kp BSPC    &vial_td_mod LGUI A    &vial_td_mod LALT S    &vial_td_mod RCTRL D    &shift_l LSHIFT F    &kp G    &kp H    &shift_r RSHIFT J    &vial_td_mod RCTRL K    &vial_td_mod LALT L    &vial_td_mod RGUI SEMI    &kp SQT
                 // Row 3
