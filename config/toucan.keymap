@@ -90,7 +90,7 @@
             display-name = "BASE";
             bindings = <
                 // Row 1
-                &bt BT_CLR    &kp Q    &vial_td_layer 4 W    &kp E    &kp R    &kp T    &kp Y    &kp U    &kp I    &kp O    &kp P    &bt BT_NXT
+                &bt BT_CLR    &kp Q    &vial_td_layer 4 W    &vial_td_mod LC(B) E    &kp R    &kp T    &kp Y    &kp U    &kp I    &kp O    &kp P    &bt BT_NXT
                 // Row 2
                 &kp BSPC    &vial_td_mod LGUI A    &vial_td_mod LALT S    &vial_td_mod RCTRL D    &shift_l LSHIFT F    &kp G    &kp H    &shift_r RSHIFT J    &vial_td_mod RCTRL K    &vial_td_mod LALT L    &vial_td_mod RGUI SEMI    &kp SQT
                 // Row 3
